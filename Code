@@ -1,0 +1,91 @@
+using System;
+using System.Collections.Generic;
+
+namespace ChatbotProjesi
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Title = "Yerli ve Milli AI Bot v1.0";
+            Console.WriteLine("==========================================");
+            Console.WriteLine("   MERHABA! BEN SENİN YAPAY ZEKA ASİSTANINIM");
+            Console.WriteLine("   (Çıkmak için 'kapat' yazabilirsin)");
+            Console.WriteLine("==========================================");
+
+            while (true)
+            {
+                // 1. Kullanıcıdan girdiyi al
+                Console.Write("\nSen: ");
+                string kullaniciGirdisi = Console.ReadLine().ToLower(); // Küçük harfe çevir ki 'Merhaba' ile 'merhaba' aynı sayılsın
+
+                if (kullaniciGirdisi == "kapat")
+                {
+                    Console.WriteLine("Bot: Görüşmek üzere patron! 👋");
+                    break;
+                }
+
+                // 2. Yapay Zeka Motorunu Çağır
+                string cevap = BotCevapVer(kullaniciGirdisi);
+
+                // 3. Cevabı yazdır
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Bot: ");
+                // Harf harf yazma efekti (Daha havalı durur)
+                foreach (char harf in cevap)
+                {
+                    Console.Write(harf);
+                    System.Threading.Thread.Sleep(30); // 30ms bekle
+                }
+                Console.WriteLine();
+                Console.ResetColor();
+            }
+        }
+
+        // Basit NLP (Doğal Dil İşleme) Fonksiyonumuz
+        static string BotCevapVer(string girdi)
+        {
+            // Basit anahtar kelime taraması
+            if (girdi.Contains("merhaba") || girdi.Contains("selam"))
+            {
+                return "Selamlar! Bugün sana nasıl yardımcı olabilirim?";
+            }
+            else if (girdi.Contains("nasılsın") || girdi.Contains("naber"))
+            {
+                return "Ben bir kod parçasıyım, hislerim yok ama işlemcilerim harika çalışıyor! Sen nasılsın?";
+            }
+            else if (girdi.Contains("adın ne") || girdi.Contains("kimsin"))
+            {
+                return "Benim adım C#Bot. Geleceğin mühendisi tarafından kodlandım.";
+            }
+            else if (girdi.Contains("saat"))
+            {
+                return "Şu an saat tam olarak: " + DateTime.Now.ToShortTimeString();
+            }
+            else if (girdi.Contains("tarih") || girdi.Contains("bugün"))
+            {
+                return "Bugünün tarihi: " + DateTime.Now.ToShortDateString();
+            }
+            else if (girdi.Contains("yapabilirsin") || girdi.Contains("yetenek"))
+            {
+                return "Sohbet edebilirim, saati söyleyebilirim ve basit soruları yanıtlayabilirim.";
+            }
+            else if (girdi.Contains("teşekkür"))
+            {
+                return "Rica ederim, her zaman buradayım!";
+            }
+            else
+            {
+                // Bot anlayamazsa vereceği standart cevaplar (Rastgele seçilir)
+                string[] varsayilanCevaplar = {
+                    "Bunu tam anlayamadım, biraz daha açar mısın?",
+                    "Çok ilginç... Devam et.",
+                    "Hmm, bu konuda veritabanımda bilgi yok.",
+                    "Bunu henüz öğrenmedim ama kulağa hoş geliyor."
+                };
+                Random rnd = new Random();
+                return varsayilanCevaplar[rnd.Next(varsayilanCevaplar.Length)];
+            }
+        }
+    }
+}
